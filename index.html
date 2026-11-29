@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f8">
+  <meta name="description" content="SpeakRight AI — practice English pronunciation and speaking with confidence.">
+  <title>SpeakRight AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SpeakRight AI home"><span class="brand-icon">S</span><span>SpeakRight <b>AI</b></span></a>
+    <span class="level-pill">Beginner · Intermediate</span>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR ENGLISH PRACTICE SPACE</p>
+          <h1>Speak clearly,<br><span>speak confidently.</span></h1>
+          <p class="muted">A little practice every day can make a big difference. Let's start!</p>
+          <button class="primary" data-go="practice">Start practicing <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="bubble bubble-one">Hello!</div><div class="bubble bubble-two">/ə/</div><div class="face">☺</div><span class="sparkle">✦</span></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h2>What would you like to practice?</h2></div></div>
+      <div class="feature-grid">
+        <button class="feature-card" data-go="practice"><span class="feature-icon pink">🎧</span><b>Pronunciation</b><small>Practice English sounds</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="speaking"><span class="feature-icon lilac">💬</span><b>Speaking</b><small>Try everyday conversations</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="challenges"><span class="feature-icon peach">⭐</span><b>Daily challenge</b><small>Build a learning habit</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="progress"><span class="feature-icon mint">📈</span><b>My progress</b><small>See your practice activity</small><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="tip-card"><span>💡</span><div><b>Today's little reminder</b><p>Don't worry about having a perfect accent. Focus on being clear and understood.</p></div></div>
+    </section>
+
+    <section id="practice" class="page">
+      <p class="eyebrow">PRONUNCIATION STUDIO</p><h1 class="page-title">Train your sounds 🎧</h1>
+      <p class="muted">Listen to the word, then say it aloud. Take your time!</p>
+      <div class="practice-card">
+        <div class="word-top"><span class="tag">MINIMAL PAIRS</span><span id="word-count" class="muted small">Word 1 of 4</span></div>
+        <h2 id="word" class="practice-word">ship</h2>
+        <p id="phonetic" class="phonetic">/ʃɪp/</p>
+        <p id="word-hint" class="muted">A large boat that carries people or goods.</p>
+        <button id="listen-word" class="listen-btn">🔊 Listen to pronunciation</button>
+        <div class="practice-actions"><button id="record-word" class="primary">🎙️ Say the word</button><button id="next-word" class="secondary">Next word →</button></div>
+        <p id="speech-result" class="feedback" aria-live="polite">Your speaking result will appear here.</p>
+      </div>
+      <div class="note"><b>Remember:</b> This starter version can listen for the word on supported browsers. It does not yet provide detailed AI pronunciation scoring.</div>
+    </section>
+
+    <section id="speaking" class="page">
+      <p class="eyebrow">SPEAKING PARTNER</p><h1 class="page-title">Let's have a chat 💬</h1>
+      <p class="muted">Choose a topic and practice answering in English.</p>
+      <div class="topic-row">
+        <button class="topic active" data-topic="introduce">👋 Introductions</button>
+        <button class="topic" data-topic="hobbies">🎨 Hobbies</button>
+        <button class="topic" data-topic="food">🍓 Food</button>
+      </div>
+      <div class="chat-card">
+        <div class="chat-label">SPEAKRIGHT PRACTICE</div>
+        <div class="message bot" id="prompt">Hi! What's your name, and where are you from?</div>
+        <label for="answer" class="input-label">Your answer</label>
+        <textarea id="answer" rows="4" placeholder="Type your answer here, or use the microphone..."></textarea>
+        <div class="chat-actions"><button id="record-answer" class="secondary">🎙️ Use microphone</button><button id="send-answer" class="primary">Send answer</button></div>
+        <div id="reply-area" aria-live="polite"></div>
+      </div>
+      <p class="note">This is guided practice, not a live AI conversation yet. Your typed or spoken answer stays in this page.</p>
+    </section>
+
+    <section id="challenges" class="page">
+      <p class="eyebrow">SMALL STEPS, BIG PROGRESS</p><h1 class="page-title">Daily challenges ⭐</h1>
+      <p class="muted">Complete a small activity to keep your practice going.</p>
+      <div class="challenge-card"><div class="challenge-icon">🎧</div><div class="challenge-body"><span class="tag">2 MINUTES</span><h3>Listen and repeat</h3><p>Practice saying three English words clearly.</p><button class="text-btn" data-go="practice">Start challenge →</button></div></div>
+      <div class="challenge-card"><div class="challenge-icon">💬</div><div class="challenge-body"><span class="tag lavender-tag">3 MINUTES</span><h3>Introduce yourself</h3><p>Write or say three sentences about yourself.</p><button class="text-btn" data-go="speaking">Start challenge →</button></div></div>
+      <div class="tip-card"><span>🌷</span><div><b>You're doing great!</b><p>Progress comes from regular practice, not perfection.</p></div></div>
+    </section>
+
+    <section id="progress" class="page">
+      <p class="eyebrow">YOUR JOURNEY</p><h1 class="page-title">My progress 📈</h1>
+      <p class="muted">Every practice session counts.</p>
+      <div class="stats-grid"><div class="stat-card"><span>🎯</span><strong id="practice-total">0</strong><small>Practice attempts</small></div><div class="stat-card"><span>💬</span><strong id="speaking-total">0</strong><small>Speaking answers</small></div></div>
+      <div class="progress-card"><div class="progress-title"><b>Getting started</b><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-fill"></div></div><p class="muted small">Complete 5 practice activities to reach your first milestone.</p></div>
+      <button id="reset-progress" class="secondary reset">Reset demo progress</button>
+      <p class="note">Progress is saved only while this page remains open in this starter version. Permanent progress storage will be added in a later step.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page="practice"><span>◉</span>Practice</button>
+    <button class="nav-item" data-page="speaking"><span>▤</span>Speaking</button>
+    <button class="nav-item" data-page="challenges"><span>☆</span>Challenges</button>
+    <button class="nav-item" data-page="progress"><span>▥</span>Progress</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
